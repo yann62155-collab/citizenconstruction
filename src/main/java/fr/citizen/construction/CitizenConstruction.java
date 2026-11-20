@@ -64,7 +64,6 @@ public class CitizenConstruction {
             LOG.info("[CitizenConstruction] Branché sur la carte : {}", MapBridge.publicUrl());
         }
         GitHubSync.start();
-        if (AutoMonde.active()) AutoMonde.start(server);
     }
 
     private static ServerLevel mapLevel(MinecraftServer srv) {
@@ -87,7 +86,6 @@ public class CitizenConstruction {
 
     private static void onTick(ServerTickEvent.Post e) {
         if (builder != null && server != null) builder.tick();
-        if (server != null && AutoMonde.active()) AutoMonde.tick(server);
     }
 
     /** Monde d'une demande (si le monde n'existe plus : null). */
