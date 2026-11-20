@@ -25,7 +25,7 @@ side="SERVER"
 
 [[dependencies.citizenconstruction]]
 modId="citizenmap"
-type="optional"
+type="required"
 versionRange="[1.1.0,)"
 ordering="AFTER"
 side="SERVER"

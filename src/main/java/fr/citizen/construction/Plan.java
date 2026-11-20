@@ -128,7 +128,6 @@ public final class Plan {
                 for (JsonElement e : o.getAsJsonArray("pos")) { int[] a = ints(e, 3, "pos"); set(a[0], a[1], a[2], s); }
             }
             case "ligne", "line" -> line(o);
-            case "runs" -> runs(o);
             case "cylindre", "cylinder" -> cylinder(o);
             case "sphere" -> sphere(o);
             case "couches", "layers" -> layers(o);
@@ -148,31 +147,6 @@ public final class Plan {
             if (mode == 1 && !(edgeX || edgeZ || edgeY)) continue;
             if (mode == 2 && !(edgeX || edgeZ)) continue;
             set(x, y, z, s);
-        }
-    }
-
-    /** Suites de blocs le long de X : data = base64(gzip(x:int, y:short, z:int, longueur:short, bloc:short)…) petit-boutiste. */
-    private void runs(JsonObject o) throws PlanException {
-        JsonArray pal = o.getAsJsonArray("palette");
-        int[] ids = new int[pal.size()];
-        for (int i = 0; i < ids.length; i++) {
-            String sp = pal.get(i).getAsString();
-            try { ids[i] = spec(sp); }
-            catch (Exception e) {
-                CitizenConstruction.LOG.warn("[Plan] bloc invalide « {} » remplacé : {}", sp, e.getMessage());
-                String base = sp.contains("[") ? sp.substring(0, sp.indexOf('[')) : sp.contains("{") ? sp.substring(0, sp.indexOf('{')) : sp;
-                try { ids[i] = spec(base); } catch (Exception e2) { ids[i] = spec("minecraft:stone"); }
-            }
-        }
-        byte[] raw;
-        try (java.util.zip.GZIPInputStream in = new java.util.zip.GZIPInputStream(
-                new java.io.ByteArrayInputStream(java.util.Base64.getDecoder().decode(o.get("data").getAsString())))) {
-            raw = in.readAllBytes();
-        } catch (java.io.IOException e) { throw new PlanException("runs illisibles : " + e.getMessage()); }
-        java.nio.ByteBuffer bb = java.nio.ByteBuffer.wrap(raw).order(java.nio.ByteOrder.LITTLE_ENDIAN);
-        while (bb.remaining() >= 14) {
-            int x = bb.getInt(), y = bb.getShort(), z = bb.getInt(), len = bb.getShort() & 0xffff, st = bb.getShort() & 0xffff;
-            for (int k = 0; k < len; k++) set(x + k, y, z, ids[st]);
         }
     }
 
