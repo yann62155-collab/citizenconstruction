@@ -40,11 +40,12 @@ jobs:
           echo "-Xmx12G -Dcitizen.monde.releve=$GITHUB_WORKSPACE/monde/releve.json" > user_jvm_args.txt
           timeout 120m ./run.sh nogui < /dev/null | grep -v "^\s*at " | tail -n 60
           ls -la releve
-      - uses: actions/upload-artifact@v4
+      - name: Enregistre le releve dans le depot
         if: github.event.inputs.mode == 'releve'
-        with:
-          name: releve
-          path: srv/releve/
+        run: |
+          mkdir -p monde/releve && cp srv/releve/* monde/releve/ && gzip -f monde/releve/*.bin
+          git config user.name "citizen-bot" && git config user.email "bot@citizen.local"
+          git add monde/releve && git commit -m "Releve du terrain" && git push
       - name: Construction du monde
         if: github.event.inputs.mode != 'releve'
         run: |
