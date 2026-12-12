@@ -78,7 +78,7 @@ public final class AutoMonde {
     /** Relevé : pour chaque zone {nom,x0,z0,x1,z1}, hauteur du sol (sans feuilles), fond marin, bloc de surface. */
     private static void releve(MinecraftServer srv, Path cfg) throws Exception {
         ServerLevel l = srv.overworld();
-        Path out = srv.getWorldPath(LevelResource.ROOT).getParent().resolve("releve");
+        Path out = Path.of("releve").toAbsolutePath();
         Files.createDirectories(out);
         JsonArray zones = JsonParser.parseString(Files.readString(cfg)).getAsJsonArray();
         Map<String, Integer> pal = new LinkedHashMap<>();
