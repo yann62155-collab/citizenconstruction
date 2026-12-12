@@ -7,7 +7,7 @@ modId="citizenconstruction"
 version="${mod_version}"
 displayName="Citizen Construction"
 authors="Ishawakiii"
-description='''Sélection d'une zone sur la carte 3D Citizen Map, demande de construction à Claude, puis construction en direct dans le monde, sans redémarrer le serveur. Mod serveur uniquement.'''
+description='''Sélection d'une zone sur la carte 3D Citizen Map, demande de construction à l'architecte, puis construction en direct dans le monde, sans redémarrer le serveur. Mod serveur uniquement.'''
 
 [[dependencies.citizenconstruction]]
 modId="neoforge"

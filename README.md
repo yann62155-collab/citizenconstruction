@@ -1,7 +1,7 @@
 # Citizen Construction — NeoForge 21.1.215 / Minecraft 1.21.1
 
 Sélectionne une zone sur la **carte 3D** (mod [Citizen Map](https://github.com/yann62155-collab/citizenmap)),
-décris ce que tu veux, **Claude dessine le plan**, et le mod le **construit en direct dans le monde, sans redémarrer le serveur**.
+décris ce que tu veux, **l'architecte dessine le plan**, et le mod le **construit en direct dans le monde, sans redémarrer le serveur**.
 Fonctionne dans **tous les mondes** du serveur. Mod **serveur uniquement**. Nécessite `citizenmap` 1.1.0 ou plus.
 
 ## Installation
@@ -10,11 +10,11 @@ Fonctionne dans **tous les mondes** du serveur. Mod **serveur uniquement**. Néc
 
 ## Utilisation
 1. Choisis le monde dans le menu **Monde** (principal, Nether, End, mondes Citizen Mondes…), puis panneau **Constructions** → **Sélectionner une zone** → clique-glisse sur la carte (clic droit = tourner la vue).
-2. Règle la hauteur, donne un titre, décris ce que tu veux → **Envoyer la demande à Claude**.
-3. Claude répond avec un plan :
-   - **pont automatique** (si `github.token` est rempli) : la demande part dans `demandes/C-0001.json`, Claude dépose
+2. Règle la hauteur, donne un titre, décris ce que tu veux → **Envoyer la demande à l'architecte**.
+3. L'architecte répond avec un plan :
+   - **pont automatique** (si `github.token` est rempli) : la demande part dans `demandes/C-0001.json`, l'architecte dépose
      `plans/C-0001.json`, le mod le récupère tout seul (toutes les 30 s) ;
-   - **sinon** : bouton **Copier pour Claude** → colle dans ta discussion → **Importer un plan** avec le fichier reçu.
+   - **sinon** : bouton **Copier pour l'architecte** → colle dans ta discussion → **Importer un plan** avec le fichier reçu.
 4. **Aperçu** : le bâtiment s'affiche en fantôme sur la carte. **Construire** : les blocs sont posés en direct
    (800 blocs par tick par défaut), la carte se met à jour pendant la construction.
 5. **Annuler** : remet le terrain **exactement** comme avant (blocs, coffres et leur contenu).

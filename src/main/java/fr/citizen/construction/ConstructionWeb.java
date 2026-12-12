@@ -58,7 +58,7 @@ public final class ConstructionWeb {
                 case "texte" -> {
                     Demande d = store.get(q.get("id"));
                     if (d == null) json(ex, 404, err("Demande introuvable"));
-                    else text(ex, 200, CitizenConstruction.textForClaude(d));
+                    else text(ex, 200, CitizenConstruction.textForArchitecte(d));
                 }
                 case "plan" -> {
                     requirePost(ex);

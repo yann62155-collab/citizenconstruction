@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import java.util.*;
 
 /**
- * Plan de construction au format « citizen-plan-1 » (écrit par Claude), compilé en liste de blocs.
+ * Plan de construction au format « citizen-plan-1 » (écrit par l'architecte), compilé en liste de blocs.
  *
  * {
  *   "format": "citizen-plan-1",

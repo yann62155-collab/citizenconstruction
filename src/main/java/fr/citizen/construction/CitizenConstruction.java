@@ -28,7 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Citizen Construction : on sélectionne une zone sur la carte 3D (Citizen Map), on décrit ce qu'on veut,
- * Claude renvoie un plan, et le mod le construit en direct dans le monde, sans redémarrer le serveur.
+ * l'architecte renvoie un plan, et le mod le construit en direct dans le monde, sans redémarrer le serveur.
  */
 @Mod(CitizenConstruction.MOD_ID)
 public class CitizenConstruction {
@@ -231,8 +231,8 @@ public class CitizenConstruction {
         for (var p : s.getPlayerList().getPlayers()) if (p.hasPermissions(2)) p.sendSystemMessage(c);
     }
 
-    /** Texte complet à donner à Claude (bouton « Copier pour Claude »). */
-    public static String textForClaude(Demande d) {
+    /** Texte complet à donner à l'architecte (bouton « Copier pour l'architecte »). */
+    public static String textForArchitecte(Demande d) {
         StringBuilder sb = new StringBuilder();
         sb.append("DEMANDE DE CONSTRUCTION ").append(d.id).append(" — serveur Citizen\n");
         sb.append("Titre : ").append(d.titre).append('\n');

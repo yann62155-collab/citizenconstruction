@@ -5,7 +5,7 @@ import java.util.Map;
 
 /** Une demande de construction (sérialisée en JSON avec Gson). */
 public class Demande {
-    public static final String EN_ATTENTE = "en_attente";       // envoyée, Claude n'a pas encore livré de plan
+    public static final String EN_ATTENTE = "en_attente";       // envoyée, l'architecte n'a pas encore livré de plan
     public static final String PLAN_RECU = "plan_recu";         // plan prêt, en attente du bouton Construire
     public static final String EN_CONSTRUCTION = "en_construction";
     public static final String TERMINEE = "terminee";
@@ -27,7 +27,7 @@ public class Demande {
     public String statut = EN_ATTENTE;
     public String message = "";
 
-    // Terrain au moment de la demande (pour que Claude dessine le plan au bon niveau)
+    // Terrain au moment de la demande (pour que l'architecte dessine le plan au bon niveau)
     public int solMin, solMax, solMoyen;
     public int colonnesEau;
     public int colonnesArbres;

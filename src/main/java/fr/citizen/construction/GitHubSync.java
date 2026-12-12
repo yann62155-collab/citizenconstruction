@@ -19,9 +19,9 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Pont automatique avec Claude via GitHub (optionnel, actif si github.token est rempli) :
+ * Pont automatique avec l'architecte via GitHub (optionnel, actif si github.token est rempli) :
  *  - chaque demande est envoyée dans demandes/C-0001.json du dépôt ;
- *  - Claude dépose son plan dans plans/C-0001.json ;
+ *  - l'architecte dépose son plan dans plans/C-0001.json ;
  *  - le mod relève le dossier plans/ toutes les 30 s et charge le plan à chaud.
  */
 public final class GitHubSync {
