@@ -58,7 +58,7 @@ public final class ConstructionConfig {
         try {
             Files.createDirectories(FILE.getParent());
             try (Writer w = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
-                p.store(w, "Citizen Construction - github.token : jeton GitHub (Contents: lecture/ecriture) pour le pont automatique avec Claude");
+                p.store(w, "Citizen Construction - github.token : jeton GitHub (Contents: lecture/ecriture) pour le pont automatique avec l'architecte");
             }
         } catch (Exception e) {
             CitizenConstruction.LOG.error("[CitizenConstruction] Écriture de {} impossible", FILE, e);

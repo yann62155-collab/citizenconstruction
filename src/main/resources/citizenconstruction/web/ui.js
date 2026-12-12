@@ -1,4 +1,4 @@
-// Citizen Construction — extension de la carte 3D : sélection de zone, demandes à Claude, plans, construction en direct
+// Citizen Construction — extension de la carte 3D : sélection de zone, demandes à l'architecte, plans, construction en direct
 export default function (CM) {
   const { THREE, escapeHtml } = CM;
   const body = CM.addPanel('Constructions', { open: true, order: 20 });
@@ -162,17 +162,17 @@ export default function (CM) {
       CM.toast(`Demande ${d.id} envoyée`);
       sel = null; drawSelection();
       await refresh();
-      if (!state.github?.actif) copyForClaude(d.id);
+      if (!state.github?.actif) copyForArchitecte(d.id);
     } catch (e) { CM.toast(e.message, 'erreur'); }
     finally { const b = f.querySelector('button[type=submit]'); if (b) b.disabled = false; }
   }
 
-  async function copyForClaude(id) {
+  async function copyForArchitecte(id) {
     try {
       const r = await CM.api('/construction/api/texte?id=' + encodeURIComponent(id));
       const t = await r.text();
       await navigator.clipboard.writeText(t);
-      CM.toast('Demande copiée : colle-la dans ta discussion avec Claude');
+      CM.toast('Demande copiée : colle-la dans ta discussion avec l\'architecte');
     } catch (e) {
       const r = await CM.api('/construction/api/texte?id=' + encodeURIComponent(id));
       const w = window.open('', '_blank');
@@ -224,9 +224,9 @@ export default function (CM) {
         <div class="ligne"><label>X <input name="x1" type="number" style="width:70px"></label><label>Z <input name="z1" type="number" style="width:70px"></label></div>
         <label class="ligne">Hauteur max au-dessus du sol <input id="cHauteur" name="hauteur" type="number" min="4" max="${state.config.hauteurMax}" value="${sel.hauteur || 24}" style="width:70px"></label>
         <input name="titre" placeholder="Titre (ex : Taverne du port)" maxlength="120">
-        <textarea name="description" rows="5" placeholder="Décris ce que tu veux que Claude construise ici : style, matériaux, étages, intérieur…"></textarea>
-        <button type="submit">Envoyer la demande à Claude</button>
-        <div class="muted">${state.github?.actif ? 'Envoi automatique sur GitHub : demande-moi « regarde mes demandes de construction ».' : 'Le texte sera copié : colle-le dans ta discussion avec Claude.'}</div>
+        <textarea name="description" rows="5" placeholder="Décris ce que tu veux que l'architecte construise ici : style, matériaux, étages, intérieur…"></textarea>
+        <button type="submit">Envoyer la demande à l'architecte</button>
+        <div class="muted">${state.github?.actif ? 'Envoi automatique sur GitHub : demande-moi « regarde mes demandes de construction ».' : 'Le texte sera copié : colle-le dans ta discussion avec l\'architecte.'}</div>
       </form>`;
     }
     const gh = state.github;
@@ -242,7 +242,7 @@ export default function (CM) {
         ${d.message ? `<div class="muted">${escapeHtml(d.message)}</div>` : ''}
         <div class="ligne">
           <button data-a="voir">Voir</button>
-          <button data-a="copier" title="Copier la demande pour Claude">Copier pour Claude</button>
+          <button data-a="copier" title="Copier la demande pour l'architecte">Copier pour l'architecte</button>
           <button data-a="importer" ${busy ? 'disabled' : ''} title="Importer un plan .json">Importer un plan</button>
           ${d.planBlocs ? `<button data-a="apercu" class="${previewFor === d.id ? 'actif' : ''}">Aperçu</button>` : ''}
           ${d.planBlocs && !busy && ['plan_recu', 'interrompue', 'annulee', 'erreur', 'terminee'].includes(d.statut) ? `<button data-a="construire">${d.statut === 'interrompue' ? 'Reprendre' : d.statut === 'terminee' ? 'Reconstruire' : 'Construire'}</button>` : ''}
@@ -276,7 +276,7 @@ export default function (CM) {
             showFocus(d);
             CM.goto((d.x0 + d.x1) / 2, (d.z0 + d.z1) / 2, d.solMoyen, Math.max(60, (d.x1 - d.x0) * 1.6));
             break;
-          case 'copier': copyForClaude(id); break;
+          case 'copier': copyForArchitecte(id); break;
           case 'importer': importPlan(id); break;
           case 'apercu':
             if (CM.setMonde && d.monde && d.monde !== CM.monde()) CM.setMonde(d.monde, { x: (d.x0 + d.x1) / 2, y: d.solMoyen, z: (d.z0 + d.z1) / 2 });
