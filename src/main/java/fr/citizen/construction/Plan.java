@@ -155,7 +155,15 @@ public final class Plan {
     private void runs(JsonObject o) throws PlanException {
         JsonArray pal = o.getAsJsonArray("palette");
         int[] ids = new int[pal.size()];
-        for (int i = 0; i < ids.length; i++) ids[i] = spec(pal.get(i).getAsString());
+        for (int i = 0; i < ids.length; i++) {
+            String sp = pal.get(i).getAsString();
+            try { ids[i] = spec(sp); }
+            catch (Exception e) {
+                CitizenConstruction.LOG.warn("[Plan] bloc invalide « {} » remplacé : {}", sp, e.getMessage());
+                String base = sp.contains("[") ? sp.substring(0, sp.indexOf('[')) : sp.contains("{") ? sp.substring(0, sp.indexOf('{')) : sp;
+                try { ids[i] = spec(base); } catch (Exception e2) { ids[i] = spec("minecraft:stone"); }
+            }
+        }
         byte[] raw;
         try (java.util.zip.GZIPInputStream in = new java.util.zip.GZIPInputStream(
                 new java.io.ByteArrayInputStream(java.util.Base64.getDecoder().decode(o.get("data").getAsString())))) {
